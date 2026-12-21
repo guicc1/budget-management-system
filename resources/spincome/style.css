@@ -1,0 +1,431 @@
+.container {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: auto minmax(0, 1fr);
+} 
+
+.main-content {
+    display: grid;
+    background-color: #fafafa;
+    overflow: auto;
+    padding: 1rem;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+
+.header-content {
+    display: grid;
+    font-size: 1rem;
+    color: #023020;
+    text-align: center;
+    grid-template-columns: auto;
+    grid-template-rows: auto 1fr auto;
+    /* background-color: #023020; */
+}
+
+.header-content h2{
+    padding: 1rem 0;
+}
+
+.form-container {
+    position: relative;
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: auto;
+    box-shadow: inset 0 0 10px rgb(31, 31, 31, .9);
+    border: 1px solid black;
+    border-radius: 5px;
+    overflow: auto;
+}
+
+div.login form.log p{
+    white-space: nowrap;
+}
+
+.form-container::-webkit-scrollbar{
+    background-color: transparent;
+    width: .5rem;
+    height: .5rem;
+}
+
+.form-container::-webkit-scrollbar-thumb{
+    display: block;
+    background-color: rgb(31, 31, 31, .3);
+    border-radius: 1rem;
+    margin: 1rem;
+}
+
+.form-container::-webkit-scrollbar-track{
+    background-color: transparent;
+    margin: .3rem;
+}
+
+.form-container div:only-child{
+    position: relative;
+    display: grid;
+    width: 100%;
+    height: 30dvh;
+}
+
+table {
+    position: relative;
+    border-collapse: collapse;
+    border-spacing: 0;
+    table-layout: auto;
+    height: min-content;
+    /* width: 100%; */
+}
+
+th {
+    position: relative;
+    color: white;
+    background-color:rgb(2, 96, 63);
+    font-weight: normal;
+    font-size: .8rem;
+    width: 100dvh;
+    border: 1px solid black;
+}
+
+div.form-container.main tr:first-child th:nth-child(2){
+    background-color: #0e8259;
+    font-weight: 600;
+    letter-spacing: .1rem;
+    text-transform: uppercase;
+}
+
+td {
+    text-align: center;
+    border: 1px solid rgb(31, 31, 31, .6);
+}
+
+div.form-container td:last-child {
+    border-right: none;
+}
+
+div.form-container td{
+    padding: 8px;
+}
+
+thead{
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+thead th{
+    padding: 8px;
+    border: none;
+    box-shadow: inset 0 0px 0 .01dvh rgb(0, 0, 0);
+}
+
+div.form-container.main td:first-child{
+    text-align: left;
+    border-left: none;
+}
+
+tfoot{
+    position: sticky;
+    bottom: 0;
+    background-color: #f1f1f1;
+    font-weight: 500;
+    box-shadow: 0 0 0 .01rem;
+}
+
+tfoot td{
+    text-align: center !important;
+}
+
+tfoot tr{
+    border-spacing: 10;
+    box-shadow: 0 1px black;
+}
+
+/* enrollees table */
+
+form table#enrolleesTable input{
+    border: none;
+    background-color: transparent;
+    height: 100%;
+    width: 100%;
+    outline: none;
+    text-align: center;
+    font-size: 1.1rem;
+    /* padding: .8rem; */
+}
+
+form table#enrolleesTable tbody td{
+    text-align: center;
+}
+
+form table#enrolleesTable td:not(:first-child, :last-child):hover{
+    background-color: rgb(14, 130, 89, .2);
+}
+
+form table#enrolleesTable input::-webkit-inner-spin-button{
+    display: none;
+}
+
+/* lab units table */
+
+form table#labunits input{
+    border: none;
+    background-color: transparent;
+    height: 100%;
+    width: 100%;
+    outline: none;
+    text-align: center;
+    font-size: 1.1rem;
+    /* padding: .8rem; */
+}
+
+form table#labunits td{
+    text-align: center;
+}
+
+form table#labunits tbody tr:last-child td{
+    text-align: center;
+    font-weight: bold;
+}
+
+form table#labunits td:not(:first-child, :last-child):hover{
+    background-color: rgb(14, 130, 89, .2);
+}
+
+form table#labunits input::-webkit-inner-spin-button{
+    display: none;
+}
+
+/* lec units table */
+
+form table#lecunits input{
+    border: none;
+    background-color: transparent;
+    height: 100%;
+    width: 100%;
+    outline: none;
+    text-align: center;
+    font-size: 1.1rem;
+    /* padding: .8rem; */
+}
+
+form table#lecunits td{
+    text-align: center;
+}
+
+form table#lecunits tbody tr:last-child td{
+    text-align: center;
+    font-weight: bold;
+}
+
+form table#lecunits td:not(:first-child, :last-child):hover{
+    background-color: rgb(14, 130, 89, .2);
+}
+
+form table#lecunits input::-webkit-inner-spin-button{
+    display: none;
+}
+
+/* total units table */
+
+form table#totunits input{
+    border: none;
+    background-color: transparent;
+    height: 100%;
+    width: 100%;
+    outline: none;
+    text-align: center;
+    font-size: 1.1rem;
+    /* padding: .8rem; */
+}
+
+form table#totunits td{
+    text-align: center;
+}
+
+form table#totunits tbody tr:last-child td{
+    text-align: center;
+    font-weight: bold;
+}
+
+form table#totunits td:not(:first-child, :last-child):hover{
+    background-color: rgb(14, 130, 89, .2);
+}
+
+form table#totunits input::-webkit-inner-spin-button{
+    display: none;
+}
+
+/* enrolled units table */
+
+form table#enunits input{
+    border: none;
+    background-color: transparent;
+    height: 100%;
+    width: 100%;
+    outline: none;
+    text-align: center;
+    font-size: 1.1rem;
+    /* padding: .8rem; */
+}
+
+form table#enunits td{
+    text-align: center;
+}
+
+form table#enunits tbody td:last-child{
+    /* padding: 1rem; */
+    text-align: center;
+}
+
+form table#enunits td:not(:first-child, :last-child):hover{
+    background-color: rgb(14, 130, 89, .2);
+}
+
+form table#enunits input::-webkit-inner-spin-button{
+    display: none;
+}
+
+/* comlab units table */
+
+form table#comlabunits input{
+    border: none;
+    background-color: transparent;
+    height: 100%;
+    width: 100%;
+    outline: none;
+    text-align: center;
+    font-size: 1.1rem;
+    /* padding: .8rem; */
+}
+
+form table#comlabunits td{
+    text-align: center;
+}
+
+form table#comlabunits tbody tr:last-child td{
+    text-align: center;
+    font-weight: bold;
+}
+
+form table#comlabunits td:not(:first-child, :last-child):hover{
+    background-color: rgb(14, 130, 89, .2);
+}
+
+form table#comlabunits input::-webkit-inner-spin-button{
+    display: none;
+}
+
+/* hrmlab units table */
+
+form table#hrmlabunits input{
+    border: none;
+    background-color: transparent;
+    height: 100%;
+    width: 100%;
+    outline: none;
+    text-align: center;
+    font-size: 1.1rem;
+    /* padding: .8rem; */
+}
+
+form table#hrmlabunits td{
+    text-align: center;
+}
+
+form table#hrmlabunits tbody tr:last-child td{
+    text-align: center;
+    font-weight: bold;
+}
+
+form table#hrmlabunits td:not(:first-child, :last-child):hover{
+    background-color: rgb(14, 130, 89, .2);
+}
+
+form table#hrmlabunits input::-webkit-inner-spin-button{
+    display: none;
+}
+
+/* psych units table */
+
+form table#psychunits input{
+    border: none;
+    background-color: transparent;
+    height: 100%;
+    width: 100%;
+    outline: none;
+    text-align: center;
+    font-size: 1.1rem;
+    /* padding: .8rem; */
+}
+
+form table#psychunits td{
+    text-align: center;
+}
+
+form table#psychunits tbody tr:last-child td{
+    text-align: center;
+    font-weight: bold;
+}
+
+form table#psychunits td:not(:first-child, :last-child):hover{
+    background-color: rgb(14, 130, 89, .2);
+}
+
+form table#psychunits input::-webkit-inner-spin-button{
+    display: none;
+}
+
+/* landing */
+
+div.bg-dash{
+    grid-template: minmax(0, 1fr) / minmax(0, .6fr) minmax(0, 1fr);
+    transition: all .3s ease-in-out;
+}
+
+div.bg-dash div.main-content{
+    background-size: 100% 100%;
+    background-image: 
+        url(/assets/bg-dash.png),
+        linear-gradient(to top right, rgb(241, 241, 241, .4), black, rgb(241, 241, 241, .4)),
+        linear-gradient(to top left, rgb(241, 241, 241, .4), black, rgb(241, 241, 241, .4));
+    background-repeat: no-repeat;
+    background-blend-mode: overlay;
+    background-position: center center;
+    grid-template: minmax(0, 1fr) minmax(0, .1fr) / minmax(0, 1fr);
+    padding: 0 2dvh;
+}
+
+div.bg-dash div.header-content{
+    grid-template: minmax(0, 0.9fr) minmax(0, auto) minmax(0, .4fr) / minmax(0, 1fr);
+}
+
+div.bg-dash div.header-content:nth-child(1) span img{
+    height: 40dvh;
+    filter: drop-shadow( 0 0 3px rgb(31, 31, 31, 100));
+}
+
+div.bg-dash div.header-content:nth-child(1) span{
+    font-weight: 600;
+    font-size: 5.3dvh;
+    letter-spacing: .1rem;
+    align-content: end;
+    text-shadow: 0 3px 1px rgb(31, 31, 31, .5);
+}
+
+div.bg-dash div.header-content:nth-child(1) sup{
+    font-weight: 700;
+    font-size: 2.1dvh;
+    letter-spacing: .2rem;
+    color: rgb(31, 31, 31, .8);
+}
+
+div.bg-dash div.header-content div{
+    display: none;
+}
+
+div.bg-dash p#cap{
+    text-align: center;
+    opacity: .6;
+    font-size: 2.2dvh;
+    letter-spacing: .03rem;
+    font-weight: 500;
+}

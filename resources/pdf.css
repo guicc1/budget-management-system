@@ -1,0 +1,84 @@
+body.pdf {
+  font-family: "Times New Roman", sans-serif;
+  font-size: 11px;
+  color: #000;
+}
+
+/* DOMPDF hates modern units sometimes */
+* {
+  box-sizing: border-box;
+}
+
+/* Kill grid/flex that causes collapsing/overlap */
+body.pdf div,
+body.pdf section,
+body.pdf article,
+body.pdf main,
+body.pdf header,
+body.pdf footer {
+  /* don't force display here globally */
+}
+
+/* Tables: force clean borders */
+body.pdf table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  table-layout: fixed !important; /* prevents weird overflow */
+}
+
+body.pdf th,
+body.pdf td {
+  border: 1px solid #444 !important;
+  padding: 6px 8px !important;
+  vertical-align: top;
+  word-wrap: break-word;
+}
+
+/* Remove shadows / rounded corners that render weird */
+body.pdf * {
+  box-shadow: none !important;
+  text-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+/* Fix "pill" inputs or any styled spans that become floating blobs */
+body.pdf input,
+body.pdf select,
+body.pdf textarea,
+body.pdf button,
+body.pdf .pill,
+body.pdf .chip {
+  border-radius: 0 !important;
+}
+
+/* Replace your grid wrappers with block layout */
+body.pdf [data-si-2],
+body.pdf [data-si-21] {
+  display: block !important;
+}
+
+/* Add spacing between sections */
+body.pdf [data-si-tots],
+body.pdf [data-si-tuit],
+body.pdf [data-si-3] {
+  margin-top: 14px !important;
+}
+
+/* Headings alignment */
+body.pdf [data-si-1] {
+  display: block !important;
+  margin-bottom: 10px !important;
+}
+
+/* Prevent cut-off rows */
+body.pdf tr, body.pdf td, body.pdf th {
+  page-break-inside: avoid;
+}
+
+/* Avoid massive whitespace in DOMPDF */
+body.pdf .container,
+body.pdf .main-content,
+body.pdf .header-content {
+  width: 100% !important;
+  max-width: 100% !important;
+}

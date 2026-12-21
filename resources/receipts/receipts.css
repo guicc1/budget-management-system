@@ -1,0 +1,198 @@
+div.filters{
+    position: relative;
+    display: grid;
+    padding: 2.5dvh 0;
+    text-align: initial;
+    grid-auto-flow: column;
+    grid-column-gap: 2.5dvh;
+    grid-template: minmax(0, 1fr) / repeat(3, minmax(0, auto)) minmax(0, 1fr);
+}
+
+div.filters > span{
+    display: grid;
+    grid-auto-flow: row;
+    grid-row-gap: 1dvh;
+}
+
+div.filters > span > span{
+    font-size: 2dvh;
+}
+
+div.filters > span > select{
+    padding: .4dvh .1dvh;
+    width: 12dvw;
+    text-overflow: ellipsis;
+    border-radius: 10dvh;
+    outline: none;
+    box-shadow: 0 0 3px 0 rgb(31, 31, 31, .3);
+    font-size: 2.3dvh;
+}
+
+div.filters > span:last-child{
+    align-items: end;
+    justify-items: right;
+    width: 100%;
+    height: auto;
+}
+
+div.filters > span:last-child button{
+    background-color: #1f1f1f;
+    color: #f1f1f1;
+    padding: 1dvh 2dvh;
+    border-radius: 100dvh;
+    border: 0;
+    box-shadow: 0 0 3px 0 rgb(31, 31, 31, .5);
+    cursor: pointer;
+    font-size: 2.2dvh;
+}
+
+div.form-container.rec{
+    background-color: white;
+}
+
+div.form-container.rec table{
+    table-layout: fixed;
+}
+
+div.form-container.rec table thead th{
+    white-space: nowrap;
+    user-select: none;
+    font-size: 2dvh;
+}
+
+div.form-container.rec table tbody td{
+    text-align: initial;
+    font-size: 2.2dvh;
+    font-weight: 500;
+    border: 1px solid rgb(31, 31, 31, .3);
+}
+
+div.form-container.rec table tbody td:last-child{
+    text-align: center;
+
+    > button{
+        position: relative;
+        width: 100%;
+        height: 1.4rem;
+        width: 1.4rem;
+        border-radius: 100%;
+        padding: .3rem;
+        border: 0;
+        color: #f1f1f1;
+        cursor: pointer;
+        white-space: nowrap;
+        filter: invert(100%);
+
+        > img{
+            height: 100%;
+            filter: invert(100%);
+        }
+    }
+
+    > button:first-child{
+        filter: invert(100%);
+
+        > img{
+            height: 100%;
+            filter: invert(0);
+        }
+    }
+} 
+
+
+div.form-container.rec table tbody tr:hover{
+    background-color: rgb(2, 96, 63, .3);
+}
+
+div.form-container.rec table tbody td:last-child button:first-child{
+    background-color: white;
+}
+
+div.form-container.rec table tbody td:last-child button:nth-child(2){
+    background-color: white;
+}
+
+div.bdown{
+    position: fixed;
+    z-index: 3;
+    height: 100%;
+    width: calc(80% + 10dvw);
+    background-color: rgba(31, 31, 31, 0.6);
+    margin-left: -4dvw;
+    align-content: center;
+    justify-items: center;
+    display: none;
+    top: 0;
+}
+
+div.bdown form{
+    position: relative;
+    display: grid;
+    grid-auto-flow: row;
+    row-gap: 1rem;
+    /* justify-items: end; */
+}
+
+div.bdown form textarea{
+    position: relative;
+    resize: none;
+    width: 15rem;
+    height: 15rem;
+    text-align: left;
+    padding: 1rem;
+    outline: none;
+    border-radius: 10px;
+    border: 0;
+    box-shadow: 0 0 5px 0 rgb(31, 31, 31, .8);
+    display: none;
+}
+
+div.bdown textarea::placeholder{
+    font-style: italic;
+}
+
+div.bdown form p{
+    display: grid;
+    grid-auto-flow: column;
+}
+
+div.bdown form input[name=update]{
+    background-color: rgb(68, 134, 210);
+    color: white;
+    padding: 1dvh 2dvh;
+    width: min-content;
+    border-radius: 1.4dvh;
+    border: 0;
+    box-shadow: 0 0 5px 0 rgb(31, 31, 31, .8);
+    cursor: pointer;
+    height: 100%;
+    justify-self: end;
+}
+
+div.bdown form input[name=update]:hover{
+    background-color: rgb(68, 134, 210, 0.8);
+}
+
+div.bdown form input[name=update]:active{
+    background-color: rgb(68, 134, 210, 1);
+}
+
+div.bdown form button{
+    background-color: rgb(31, 31, 31);
+    color: white;
+    padding: 1.2dvh 2dvh;
+    width: min-content;
+    border-radius: 1.4dvh;
+    border: 0;
+    box-shadow: 0 0 5px 0 rgb(31, 31, 31, .8);
+    cursor: pointer;
+    height: 100%;
+}
+
+div.bdown form button:hover{
+    background-color: rgb(31, 31, 31, .9);
+}
+
+div.bdown form button:active{
+    background-color: rgb(31, 31, 31, 1);
+}

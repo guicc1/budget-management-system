@@ -1,0 +1,207 @@
+div[data-ttion]{
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    height: 100%;
+    border-radius: 1dvh;
+    /* background-color: white; */
+    column-gap: 2dvh;
+}
+
+div[data-ttion] > div:first-child{
+    display: grid;
+    grid-template: minmax(0, auto) minmax(0, 1fr) / minmax(0, .72fr) minmax(0, .36fr);
+    column-gap: 2dvh;
+    row-gap: 1.5dvh;
+
+    >p{
+        grid-area: 1/1/2/3;
+        font: bold .75rem var(--font);
+    }
+}
+
+div[data-ttion] > div:first-child > span{
+    display: grid;
+    grid-template: minmax(0, auto) repeat(3, minmax(0, 1fr)) / minmax(0, 1fr);
+    font: 600 .75rem var(--font);
+    row-gap: 2dvh;
+    align-content: center;
+    padding: 2dvh;
+    background-color: white;
+    border-radius: 1dvh;
+    box-shadow: 0 0 3px 0 rgb(31, 31, 31, .4);
+
+    p{
+        display: grid;
+        grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+        align-content: center;
+    }
+
+    > p:nth-child(2){
+        grid-template: minmax(0, 1fr) / repeat(2, minmax(0, 1fr));
+        column-gap: .7rem;
+    }
+
+    p:last-child{
+        justify-content: center;
+    }
+
+    input{
+        padding: .5dvh 1.5dvh;
+        outline: none;
+        border-radius: 5dvh;
+        border: 1px solid rgb(31, 31, 31, .5);
+        font-size: 1rem;
+    }
+
+    select{
+        padding: .5dvh 1.5dvh;
+        outline: none;
+        border-radius: 1dvh;
+    }
+
+    button{
+        padding: 1dvh 2dvh;
+        outline: none;
+        border-radius: 1dvh;
+        border: none;
+        cursor: pointer;
+        background-color: rgb(12, 130, 86);
+        color: white;
+        width: fit-content;
+        margin: 0 auto;
+    }
+
+    button:hover{
+        box-shadow: 0 1px 3px 0 rgb(31, 31, 31, .5);
+    }
+}
+
+div[data-ttion] > div:first-child > div{
+    position: relative;
+    grid-template: minmax(0, 1fr) minmax(0, auto) / minmax(0, 1fr);
+    box-shadow: inset 0 0 3px 1px rgb(31, 31, 31, .4);
+    border-radius: 1dvh;
+}
+
+div[data-ttion] > div:first-child > div > div:first-child{
+    position: relative;
+    overflow: auto;
+    border-radius: 1dvh 1dvh 0 0;
+    background-color: white;
+    box-shadow: inset 0 3px 3px 1px rgb(31, 31, 31, .4);
+
+    div{
+        height: 15dvh;
+    }
+}
+
+div[data-ttion] > div:first-child > div > div:last-child{
+    position: relative;
+    overflow: auto;
+    grid-template: minmax(0, 1fr) minmax(0, auto) / minmax(0, 1fr);
+    box-shadow: inset 0 0 3px 1px rgb(31, 31, 31, .4);
+    border-radius: 0 0 1.5dvh 1.5dvh;
+}
+
+div[data-ttion] > div:first-child > div > div:first-child::-webkit-scrollbar{
+    opacity: 0;
+    border-left: 1px solid rgb(31, 31, 31, .3);
+    border-right: 0;
+    width: 1.5dvh;
+    height: 1.5dvh;
+}
+
+div[data-ttion] > div:first-child > div > div:first-child::-webkit-scrollbar-track{
+    margin: .5dvh;
+}
+
+div[data-ttion] > div:first-child > div > div:first-child::-webkit-scrollbar-thumb{
+    background-color: rgb(31, 31, 31, .6);
+    border-radius: 10px;
+    margin: 5rem;
+}
+
+div[data-ttion] table{
+    table-layout: fixed;
+    /* height: 100%; */
+}
+
+div[data-ttion] table thead th{
+    white-space: nowrap;
+    user-select: none;
+    padding: 5px;
+}
+
+div[data-ttion] table thead th:first-child{
+    width: 30dvh;
+}
+
+div[data-ttion] table thead th:last-child{
+    width: 30dvh;
+}
+
+div[data-ttion] table tbody td:last-child{
+    justify-items: center;
+}
+
+div[data-ttion] table tbody td:last-child button{
+    position: relative;
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    background-color: black;
+    border-radius: 100%;
+    border: 0;
+    outline: none;
+    height: 1.4rem;
+    width: 1.4rem;
+    cursor: pointer;
+    padding: .3rem;
+    align-content: center;
+    justify-content: center;
+}
+
+div[data-ttion] table tbody td:last-child button img{
+    position: relative;
+    height: 100%;
+}
+
+div[data-ttion] table tbody td{
+    cursor: pointer;
+}
+
+div[data-ttion] table tbody td{
+    text-align: center;
+    font-size: 2.2dvh;
+    font-weight: 500;
+    border: 1px solid rgb(31, 31, 31, .3);
+    border-left: 0;
+    border-right: 0;
+    font: normal .82rem var(--font);
+    padding: .8dvh .5dvh;
+    max-width: 20dvh;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+div[data-ttion] table[data-tfoot]{
+    position: sticky;
+    bottom: 0;
+    background-color: white;
+}
+
+div[data-ttion] table[data-tfoot] tr td:nth-child(odd){
+    font: bold .75rem var(--font);
+    border-right: 1px solid rgb(31, 31, 31, .3);
+}
+
+div[data-ttion] table[data-tfoot] tr td{
+    border: 1px solid rgb(31, 31, 31, .3);
+}
+
+div[data-ttion] table[data-tfoot] tr:hover{
+    background-color: unset;
+}
+
+table tbody tr:hover{
+    background-color: rgb(2, 96, 63, .3);
+}

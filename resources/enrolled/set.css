@@ -1,0 +1,434 @@
+div[data-modal]{
+    position: absolute;
+    display: none;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    background-color: rgb(31, 31, 31, .5);
+    width: 100%;
+    height: 100%;
+    z-index: 4;
+    padding: 2rem;
+}
+
+div[data-modal] > *,
+div[data-modal] > * > * > * {
+    all: initial;
+    font: inherit;
+}
+
+div[data-modal] div[data-cont]{
+    grid-template: minmax(0, auto) minmax(0, 1fr) auto / minmax(0, 1fr);
+    background-color: white;
+    border-radius: .5rem;
+    padding: 2.5dvh;
+}
+
+div[data-modal] div[data-mod-top]{
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr) auto;
+    padding: 0 1dvh;
+    align-items: center;
+}
+
+div[data-modal] div[data-mod-top] span:first-child{
+    font: 500 1.2rem var(--font);
+    text-align: center;
+}
+
+div[data-modal] div[data-mod-top] span:last-child{
+    position: relative;
+    align-items: end;
+    font: 500 1.3rem var(--font);
+    padding: 0 .5rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+div[data-modal] div[data-mod-mid]{
+    grid-template: minmax(0, 1fr) / minmax(0, .8fr) minmax(0, 1fr);
+    padding: 2dvh;
+    column-gap: 3dvh;
+}
+
+div[data-mod-mid] span[data-tb-src]{
+    display: grid;
+    grid-template: auto repeat(3, minmax(0, 1fr)) / minmax(0, 1fr);
+    align-items: center;
+    row-gap: .5rem;
+
+    > span:first-child{
+        display: grid;
+        grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+        width: fit-content;
+        align-items: center;
+
+        > button{
+            background-color: rgb(31, 31, 31, .9);
+            align-items: center;
+            padding: .3rem .5rem;
+            border-radius: 10px;
+            color: white;
+            font: normal .7rem var(--font);
+            cursor: pointer;
+            outline: none;
+            border: 0;
+        }
+    }
+}
+
+div[data-mod-mid] span[data-tb-src] span div{
+    position: relative;
+    height: 20dvh;
+    border-radius: 5px;
+    overflow: auto;
+    border: 1px solid rgb(31, 31, 31, .3);
+}
+
+div[data-mod-mid] span[data-tb-src] span div::-webkit-scrollbar{
+    opacity: 0;
+    border-left: 1px solid rgb(31, 31, 31, .3);
+    border-right: 0;
+    width: 1.5dvh;
+    height: 1dvh;
+}
+
+div[data-mod-mid] span[data-tb-src] span div::-webkit-scrollbar-track{
+    margin: .5dvh;
+}
+
+div[data-mod-mid] span[data-tb-src] span div::-webkit-scrollbar-thumb{
+    background-color: rgb(31, 31, 31, .6);
+    border-radius: 10px;
+    margin: 5rem;
+}
+
+div[data-mod-mid] span[data-tb-src] span{
+    position: relative;
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+    font: 500 .75rem var(--font);
+    row-gap: .1rem;
+}
+
+div[data-mod-mid] span[data-tb-src] table{
+    table-layout: fixed;
+}
+
+div[data-mod-mid] span[data-tb-src] table thead th{
+    white-space: nowrap;
+    user-select: none;
+    padding: 4px;
+}
+
+div[data-mod-mid] span[data-tb-src] table thead th:first-child{
+    width: 30dvh;
+}
+
+/* 
+div[data-mod-mid] span[data-tb-src] table:not(span:nth-child(3) table:last-child) thead th:last-child{
+    width: 30dvh;
+} */
+
+div[data-mod-mid] span[data-tb-src] span:nth-child(3) table:last-child thead th{
+    width: 100dvh;
+}
+
+div[data-mod-mid] span[data-tb-src] table tbody td:last-child{
+    justify-items: center;
+}
+
+div[data-mod-mid] span[data-tb-src] table tbody td:last-child button{
+    display: grid;
+    background-color: aliceblue;
+    width: min-content;
+    border-radius: 100%;
+    border: 0;
+    height: auto;
+    cursor: pointer;
+}
+
+div[data-mod-mid] span[data-tb-src] table tbody td:last-child button img{
+    height: 1.3rem;
+}
+
+div[data-mod-mid] span[data-tb-src] table tbody td{
+    cursor: pointer;
+}
+
+div[data-mod-mid] span[data-tb-src] table tbody td{
+    text-align: center;
+    font-size: 2.2dvh;
+    font-weight: 500;
+    border: 1px solid rgb(31, 31, 31, .3);
+    border-left: 0;
+    border-right: 0;
+    font: normal .9rem var(--font);
+    padding: .5dvh 1dvh;
+    max-width: 20dvh;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+div[data-mod-mid] span[data-tb-src] table tbody tr:hover{
+    background-color: rgb(2, 96, 63, .3);
+}
+
+div[data-mod-mid] span[data-panel]{
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    /* padding: 5dvh 5dvh 1.2dvh; */
+
+    form{
+        display: grid;
+        grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+        row-gap: 2dvh;
+    }
+}
+
+div[data-mod-mid] span[data-panel] form > p{
+    text-align: center;
+    font: 500 1rem var(--font);
+}
+
+div[data-mod-mid] span[data-panel] div[data-tb-input]{
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+    row-gap: 3dvh;
+}
+
+div[data-mod-mid] span[data-panel] div[data-tb-input] > span{
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+    row-gap: 1.2dvh;
+    padding: 1.5dvh 3dvh;
+    box-shadow: 0 0 0 2px rgb(31, 31, 31, .5);
+    border-radius: 10px;
+}
+
+div[data-mod-mid] span[data-panel] div[data-tb-input] span:first-child p:first-child{
+    display: grid;
+    grid-template: minmax(0, 1fr) / repeat(2, minmax(0, 1fr));
+    column-gap: 3dvh;
+    font: 500 .8rem var(--font);
+    color: rgb(4, 53, 35);
+    align-items: center;
+}
+
+div[data-tb-input] span:first-child p:first-child span:last-child{
+    display: grid;
+    grid-template: minmax(0, 1fr) / repeat(2, minmax(0, auto));
+    width: fit-content;
+    justify-self: end;
+    /* column-gap: 1.5dvh; */
+}
+
+div[data-tb-input] span:first-child p:first-child span:last-child button:last-child{
+    display: none;
+}
+
+div[data-tb-input] span:first-child p:first-child span:last-child button{
+    width: min-content;
+    height: min-content;
+    font: 500 .8rem var(--font);
+    border: 0;
+    box-shadow: 0 0 3px 0 rgb(31, 31, 31, .5);
+    outline: none;
+    cursor: pointer;
+    background-color: white;
+    align-items: center;
+    align-content: center;
+    padding: 0;
+    border-radius: 100%;
+    display: grid;
+}
+
+div[data-tb-input] span:first-child p:first-child span:last-child button img{
+    align-self: center;
+    height: 3dvh;
+}
+
+div[data-tb-input] span:first-child p:last-child{
+    display: grid;
+    grid-template: minmax(0, 1fr) / auto minmax(0, 1fr);
+    column-gap: 2.5dvh;
+    align-items: center;
+    font: normal .9rem var(--font);
+
+    input{
+        padding: .3dvh 1.5dvh;
+        font: normal .9rem var(--font);
+        border-radius: 1.2dvh;
+        outline: none;
+        border: 1px solid rgb(31, 31, 31, .5);
+    }
+}
+
+div[data-mod-mid] span[data-panel] div[data-tb-input] > span:nth-child(2){
+    position: relative;
+    grid-template: repeat(3, minmax(0, auto)) minmax(0, 1fr) / minmax(0, 1fr);
+    row-gap: 2dvh;
+    padding-bottom: 3dvh;
+}
+
+div[data-mod-mid] span[data-panel] div[data-tb-input] span:nth-child(2) p:first-child{
+    display: grid;
+    grid-template: minmax(0, 1fr) / repeat(2, minmax(0, 1fr));
+    font: 500 .8rem var(--font);
+    color: rgb(4, 53, 35);
+    align-items: center;
+}
+
+div[data-tb-input] span:nth-child(2) p:first-child span:last-child{
+    display: grid;
+    grid-template: minmax(0, 1fr) / repeat(2, minmax(0, auto));
+    width: fit-content;
+    justify-self: end;
+    /* column-gap: 1.5dvh; */
+}
+
+div[data-tb-input] span:nth-child(2) p:first-child span:last-child button:last-child{
+    display: none;
+}
+
+div[data-tb-input] span:nth-child(2) p:first-child span:last-child button{
+    width: min-content;
+    height: min-content;
+    font: 500 .8rem var(--font);
+    border: 0;
+    box-shadow: 0 0 3px 0 rgb(31, 31, 31, .5);
+    outline: none;
+    cursor: pointer;
+    background-color: white;
+    align-items: center;
+    align-content: center;
+    padding: 0;
+    border-radius: 100%;
+    display: grid;
+}
+
+div[data-tb-input] span:nth-child(2) p:first-child span:last-child button img{
+    align-self: center;
+    height: 3dvh;
+}
+
+div[data-tb-input] span:nth-child(2) > p{
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, .38fr) minmax(0, 1fr);
+    column-gap: 2.5dvh;
+    align-items: center;
+    font: normal .9rem var(--font);
+    white-space: nowrap;
+
+    input{
+        padding: .3dvh 1.5dvh;
+        font: normal .9rem var(--font);
+        border-radius: 1.2dvh;
+        outline: none;
+        border: 1px solid rgb(31, 31, 31, .5);
+    }
+
+    textarea{
+        resize: none;
+        height: 100%;
+        padding: .3dvh 1.5dvh;
+        font: normal .9rem var(--font);
+        border-radius: 1.2dvh;
+        outline: none;
+        border: 1px solid rgb(31, 31, 31, .5);
+    }
+
+    select{
+        padding: .5dvh 1.5dvh;
+        outline: none;
+        border-radius: 1dvh;
+    }
+}
+
+div[data-tb-input] span:nth-child(2) > p:not(:first-child){
+    span{
+        text-align: right;
+    }
+}
+
+div[data-tb-input] span:nth-child(2) > p:last-child{
+    align-items: baseline;
+}
+
+div[data-mod-mid] span[data-panel] div[data-tb-input] span:last-child p:first-child{
+    display: grid;
+    grid-template: minmax(0, 1fr) / repeat(2, minmax(0, 1fr));
+    font: 500 .8rem var(--font);
+    color: rgb(4, 53, 35);
+    align-items: center;
+}
+
+div[data-tb-input] span:last-child p:first-child span:last-child{
+    display: grid;
+    grid-template: minmax(0, 1fr) / repeat(2, minmax(0, auto));
+    width: fit-content;
+    justify-self: end;
+    /* column-gap: 1.5dvh; */
+}
+
+div[data-tb-input] span:last-child p:first-child span:last-child button:last-child{
+    display: none;
+}
+
+div[data-tb-input] span:last-child p:first-child span:last-child button{
+    width: min-content;
+    height: min-content;
+    font: 500 .8rem var(--font);
+    border: 0;
+    box-shadow: 0 0 3px 0 rgb(31, 31, 31, .5);
+    outline: none;
+    cursor: pointer;
+    background-color: white;
+    align-items: center;
+    align-content: center;
+    padding: 0;
+    border-radius: 100%;
+    display: grid;
+}
+
+div[data-tb-input] span:last-child p:first-child span:last-child button img{
+    align-self: center;
+    height: 3dvh;
+}
+
+div[data-tb-input] span:last-child > p{
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, .38fr) minmax(0, 1fr);
+    column-gap: 2.5dvh;
+    align-items: center;
+    font: normal .9rem var(--font);
+    white-space: nowrap;
+
+    input{
+        padding: .3dvh 1.5dvh;
+        font: normal .9rem var(--font);
+        border-radius: 1.2dvh;
+        outline: none;
+        border: 1px solid rgb(31, 31, 31, .5);
+    }
+
+    textarea{
+        resize: none;
+        height: 100%;
+        padding: .3dvh 1.5dvh;
+        font: normal .9rem var(--font);
+        border-radius: 1.2dvh;
+        outline: none;
+        border: 1px solid rgb(31, 31, 31, .5);
+    }
+
+    select{
+        padding: .5dvh 1.5dvh;
+        outline: none;
+        border-radius: 1dvh;
+    }
+}
+
+div[data-tb-input] span:last-child > p:not(:first-child){
+    span{
+        text-align: right;
+    }
+}

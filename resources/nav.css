@@ -1,0 +1,151 @@
+div.nav-cont{
+    display: grid;
+    grid-template: repeat(2, minmax(0, auto)) minmax(0, 1fr) / minmax(0, 1fr);
+    grid-auto-flow: row;
+    background-color: rgb(4, 53, 35);
+    transition: all .3s ease-in-out;
+    z-index: 99999;
+}
+
+div.nav-top{
+    padding: 3dvh;
+    display: grid;
+    text-align: center;
+    color: #f1f1f1;
+    align-items: center;
+    white-space: nowrap;
+}
+
+div.nav-top p{
+    margin: 1.3dvh 0;
+    font-size: 2.5dvh;
+}
+
+div.nav-top p:nth-child(2){
+    font-size: 2.1dvh;
+    letter-spacing: .3dvh;
+}
+
+div.nav-main ul{
+    list-style: none;
+    font-size: 2.3dvh;
+    color: white;
+}
+
+div.nav-main ul a{
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-auto-flow: column;
+    text-decoration: none;
+    width: calc(100% + 0dvh);
+    color: white;
+    outline: none;
+    align-items: center;
+    cursor: pointer;
+    transition: all .3s ease-in-out;
+}
+
+div.nav-main ul a:hover{
+    background-color: rgb(55, 174, 130, .2);
+}
+
+div.nav-main ul a.active{
+    background-color: rgb(55, 174, 130, .3);
+}
+
+div.nav-main ul a img{
+    margin-left: 2.5dvh;
+    align-self: center;
+    height: 2.5dvh;
+}
+
+div.nav-main ul a img:last-child{
+    margin: auto 3dvh;
+    align-self: center;
+    height: 1.5dvh;
+    rotate: 90deg;
+    transition: all .05s ease-in-out;
+}
+
+div.nav-main ul a li{
+    padding: 2.3dvh 0;
+    margin-left: 2.5dvh;
+    white-space: nowrap;
+}
+
+div.nav-main ul a#accs{
+    user-select: none;
+}
+
+div.nav-main ul a.accs{
+    display: grid;
+}
+
+div[data-rem]{
+    position: fixed;
+    display: none;
+    width: 100%;
+    margin: 1rem auto;
+    color: white;
+    z-index: 999999;
+    grid-template-columns: .25fr 1fr;
+}
+
+div[data-rem] div{
+    position: relative;
+    padding: 2dvh;
+    align-content: center;
+    grid-column: 2;
+    width: fit-content;
+    margin: 0 auto;
+    background-color: rgb(31, 31, 31);
+    border-radius: 2dvh;
+    box-shadow: 0 2px 3px 0 rgb(31, 31, 31, .6);
+}
+
+div[data-rem] span:first-child{
+    position: relative;
+    padding: 0 1dvh;
+    font-size: 2.5dvh;
+    user-select: none;
+}
+
+div[data-rem] span:last-child{
+    display: none;
+    width: fit-content;
+    cursor: pointer;
+    user-select: none;
+}
+
+div[data-rem] span:last-child:hover{
+    opacity: .8;
+}
+
+div[data-rem] span:last-child:active{
+    opacity: 1;
+}
+
+
+div.main-content.req > button[title="Archive"]{
+    position: relative;
+    display: grid;
+    grid-template: minmax(0, 1fr) / auto minmax(0, 1fr);
+    color: white;
+    background-color: #1f1f1f;
+    width: fit-content;
+    justify-self: end;
+    border: 0;
+    box-shadow: 0 1px 3px 0 rgb(31, 31, 31, .6);
+    padding: .5rem 1rem;
+    font-size: 2.2dvh;
+    border-radius: 1dvh;
+    cursor: pointer;
+    align-items: center;
+    align-content: center;
+    column-gap: .5rem;
+
+    > img{
+        width: 1rem;
+        height: auto;
+    }
+}

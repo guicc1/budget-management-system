@@ -1,0 +1,110 @@
+div[data-tabs]{
+    grid-template: minmax(0, 1fr) / minmax(0, .9fr) minmax(0, .45fr);
+    height: 100%;
+    border-radius: 1dvh;
+    column-gap: 2dvh;
+}
+
+div[data-tabs] > div{
+    grid-template: minmax(0, auto) minmax(0, 1fr) / minmax(0, 1fr);
+    background-color: white;
+    border-radius: .4rem;
+
+    > span{
+        background-color: #fafafa;
+        position: relative;
+        font: 600 .75rem var(--font);
+        padding: .4rem;
+    }
+}
+
+div[data-tabs] > div > div:last-child{
+    height: 100%;
+    overflow: auto;
+    border-radius: .4rem;
+    box-shadow: inset 0 0 3px 1px rgb(31, 31, 31, .4);
+}
+
+div[data-tabs] > div > div::-webkit-scrollbar{
+    opacity: 0;
+    width: 1.5dvh;
+    height: 1.5dvh;
+}
+
+div[data-tabs] > div > div::-webkit-scrollbar-track{
+    margin: .5dvh;
+}
+
+div[data-tabs] > div > div::-webkit-scrollbar-thumb{
+    background-color: rgb(31, 31, 31, .6);
+    border-radius: 10px;
+    margin: 5rem;
+}
+
+div[data-tabs] > div table{
+    table-layout: fixed;
+}
+
+div[data-tabs] table{
+    table-layout: fixed;
+}
+
+div[data-tabs] table thead th{
+    white-space: nowrap;
+    user-select: none;
+    padding: 5px;
+}
+
+div[data-tabs] table thead th:first-child{
+    width: 30dvh;
+}
+
+div[data-tabs] table thead th:last-child{
+    width: 30dvh;
+}
+
+div[data-tabs] table tbody td:last-child{
+    justify-items: center;
+}
+
+div[data-tabs] table tbody td:last-child button{
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    background-color: black;
+    border-radius: 100%;
+    border: 0;
+    outline: none;
+    height: 1.4rem;
+    width: 1.4rem;
+    cursor: pointer;
+    padding: .3rem;
+    align-content: center;
+    justify-content: center;
+}
+
+div[data-tabs] table tbody td:last-child button img{
+    height: 100%;
+}
+
+div[data-tabs] table tbody td{
+    cursor: pointer;
+}
+
+div[data-tabs] table tbody td{
+    text-align: center;
+    font-size: 2.2dvh;
+    font-weight: 500;
+    border: 1px solid rgb(31, 31, 31, .3);
+    border-left: 0;
+    border-right: 0;
+    font: normal .9rem var(--font);
+    padding: .8dvh 1dvh;
+    max-width: 20dvh;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+div[data-tabs] table tbody tr:hover{
+    background-color: rgb(2, 96, 63, .3);
+}

@@ -1,0 +1,295 @@
+div[data-pne-cus]{
+    position: absolute;
+    right: 0;
+    display: none;
+    /* display: grid; */
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    background-color: rgb(31, 31, 31, .5);
+    z-index: 3;
+    height: 100%;
+    width: 100%;
+    padding: 1.5rem;
+}
+
+div.cus-panel{
+    position: relative;
+    padding: 1rem;
+    grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+    display: grid;
+    border-radius: 10px;
+    background-color: white;
+
+    > p:first-child{
+        text-align: center;
+        font: 500 .95rem var(--font);
+    }
+
+    > p:last-child{
+        text-align: right;
+
+        > button{
+            padding: .5rem 1rem;
+            color: white;
+            background-color: rgb(31, 31, 31);
+            border: 0;
+            outline: none;
+            border-radius: 100px;
+            font: normal .8rem var(--font);
+            cursor: pointer;
+        }
+    }
+
+    > div{
+        display: grid;
+        grid-template: minmax(0, 1fr) / repeat(2, minmax(0, 1fr));
+        padding: 1rem 0;  
+        column-gap: 1rem;
+
+        > div{
+            display: grid;
+        }
+
+        /* panel forms */
+
+        > div:first-child{
+            row-gap: 2.5rem;
+            grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+
+            > span::-webkit-scrollbar{
+                opacity: 0;
+                width: 1.5dvh;
+                height: 1.5dvh;
+            }
+
+            > span::-webkit-scrollbar-track{
+                margin: .5dvh;
+            }
+
+            > span::-webkit-scrollbar-thumb{
+                background-color: rgb(31, 31, 31, .6);
+                border-radius: 10px;
+                margin: 5rem;
+            }
+
+            > span{
+                display: grid;
+                overflow: auto;
+                border-radius: 10px;
+                box-shadow: inset 0 0 2px 1px rgb(31, 31, 31, .5);
+
+                > table{
+
+                    > thead{
+                        > tr{
+
+                            > th{
+                                padding: 4px;
+                            }
+                        }
+                    }
+
+                    > tbody{
+                        > tr{
+                            user-select: none;
+                            cursor: pointer;
+
+                            > td{
+                                padding: .2rem;
+                                border: 1px solid rgb(31, 31, 31, .2);
+                                border-left: 0;
+                                border-right: 0;
+                                font: normal .8rem var(--font);
+                            }
+
+                            > td:last-child{
+                                justify-items: center;
+
+                                > button{
+                                    display: grid;
+                                    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+                                    border-radius: 100%;
+                                    border: 0;
+                                    outline: none;
+                                    height: 1.3rem;
+                                    width: 1.3rem;
+                                    cursor: pointer;
+                                    align-content: center;
+                                    justify-content: center;
+
+                                    > img{
+                                        height: 100%;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            > form{
+                display: grid;
+                grid-template: repeat(2, minmax(0, auto)) / minmax(0, 1fr);
+                row-gap: 1rem;
+
+                > span{
+                    display: grid;
+                    background-color: white;
+                    border-radius: 10px;
+                    box-shadow: 0 0 0px 2px rgb(31, 31, 31, .4);
+                    padding: 1rem;
+                    row-gap: .5rem;
+
+                    > p {
+                        display: grid;
+                        grid-template: minmax(0, 1fr) / minmax(0, .4fr) minmax(0, 1fr);
+                        column-gap: 1rem;
+
+                        > span{
+                            align-content: center;
+                        }
+
+                        > span:first-child{
+                            font: 500 .85rem var(--font);
+                        }
+
+                        > span:last-child{
+                            font: 500 .85rem var(--font);
+                            > input{
+                                border-radius: 10px;
+                                padding: .2rem .5rem;
+                                width: 100%;
+                                border: 1px solid rgb(31, 31, 31, .6);
+                                outline: none;
+                            }
+                        }
+                    }
+
+                    > p:not(:first-child){
+                        > span:first-child{
+                            text-align: right;
+                        }
+                    }
+
+                    > p:first-child{
+                        grid-template: minmax(0, 1fr) / repeat(2, minmax(0, 1fr));
+                        align-items: center;
+
+                        > span:first-child{
+                            font: 500 .75rem var(--font);
+                        }
+
+                        > span:last-child{
+                            display: grid;
+                            width: fit-content;
+                            column-gap: .5rem;
+                            grid-template: minmax(0, 1fr) / repeat(2, minmax(0, 1fr));
+                            justify-self: right;
+
+                            > button{
+                                display: grid;
+                                grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+                                border-radius: 100%;
+                                border: 0;
+                                outline: none;
+                                height: 1.2rem;
+                                width: 1.2rem;
+                                cursor: pointer;
+                                align-content: center;
+                                justify-content: center;
+
+                                > img{
+                                    height: 100%;
+                                }
+                            }
+
+                            > button:last-child{
+                                filter: invert(50%);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        > div:last-child{
+            position: relative;
+            grid-template: repeat(2, minmax(0, 1fr)) / minmax(0, 1fr);
+            row-gap: 1rem;
+
+            > span{
+                overflow: auto;
+                border-radius: 10px;
+                box-shadow: inset 0 0 3px 1px rgb(31, 31, 31, .5);
+
+                > table{
+
+                    > thead{
+                        > tr{
+
+                            > th{
+                                width: 80dvh;
+                                padding: 4px;
+                            }
+
+                            > th:last-child{
+                                width: 30dvh;
+                            }
+                        }
+                    }
+
+                    > tbody{
+                        > tr{
+                            user-select: none;
+                            cursor: pointer;
+
+                            > td{
+                                padding: .2rem;
+                                border: 1px solid rgb(31, 31, 31, .2);
+                                border-left: 0;
+                                border-right: 0;
+                                font: normal .8rem var(--font);
+                            }
+
+                            > td:last-child{
+                                justify-items: center;
+
+                                > button{
+                                    display: grid;
+                                    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+                                    border-radius: 100%;
+                                    border: 0;
+                                    outline: none;
+                                    height: 1.3rem;
+                                    width: 1.3rem;
+                                    cursor: pointer;
+                                    align-content: center;
+                                    justify-content: center;
+
+                                    > img{
+                                        height: 100%;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            > span::-webkit-scrollbar{
+                opacity: 0;
+                width: 1.5dvh;
+                height: 1.5dvh;
+            }
+
+            > span::-webkit-scrollbar-track{
+                margin: .5dvh;
+            }
+
+            > span::-webkit-scrollbar-thumb{
+                background-color: rgb(31, 31, 31, .6);
+                border-radius: 10px;
+                margin: 5rem;
+            }
+        }
+    }
+}

@@ -1,0 +1,227 @@
+div.main-content.budget{
+    position: relative;
+    width: 100%;
+    row-gap: 1.5dvh;
+    padding-top: 1dvh;
+    grid-template: repeat(2, minmax(0, auto)) repeat(2, minmax(0, 1fr)) / minmax(0, 1fr);
+}
+
+div.main-content.budget > div:not(div[data-modal]),
+div.main-content.budget div > div:not([data-pop]){
+    display: grid;
+}
+
+div[data-top] div[data-topbtn]{
+    column-gap: 2dvh;
+    grid-template: minmax(0, 1fr) / minmax(0, .55fr) minmax(0, auto) minmax(0, auto);
+
+    > div:nth-child(2){
+        grid-auto-flow: column;
+        width: fit-content;
+        column-gap: 3dvh;
+    }
+
+    > div:nth-child(2) span:first-child p:first-child{
+        font: 600 1.6dvh var(--font);
+        color: rgb(31, 31, 31, .8);
+        align-content: end;
+    }
+
+    > div:nth-child(2) span:first-child p:last-child{
+        font: bold 3dvh var(--font);
+        color: #3c7d3b;
+    }
+
+    > div:nth-child(2) span:last-child p:first-child{
+        font: 600 1.6dvh var(--font);
+        color: rgb(31, 31, 31, .8);
+        align-content: end;
+    }
+
+    > div:nth-child(2) span:last-child p:last-child{
+        font: bold 3dvh var(--font);
+        color: #CC3A40;
+    }
+}
+
+div[data-top] *{
+    text-decoration: none;
+    color: #1f1f1f;
+    align-content: center;
+}
+
+div[data-topbtn] span[data-set]{
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0 , 1fr);
+    width: fit-content;
+    align-items: center;
+    justify-self: end;
+}
+
+div[data-topbtn] span[data-set] a{
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, auto) minmax(0 , 1fr);
+    background-color: rgb(31, 31, 31, .9);
+    align-items: center;
+    column-gap: .5dvh;
+    padding: 1.2dvh;
+    border-radius: 5dvh;
+    color: white;
+    font: normal 2dvh var(--font);
+}
+
+div[data-topbtn] span[data-set] a:hover{
+    box-shadow: 0 1px 3px 0 rgb(31, 31, 31, .5);
+}
+
+div[data-topbtn] span[data-set] img{
+    height: 2dvh;
+}
+
+div[data-topbtn] span[data-pdf]{
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0 , 1fr);
+}
+
+div[data-topbtn] span[data-pdf] a{
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0 , 1fr);
+    background-color:rgb(12, 130, 86);
+    align-items: center;
+    column-gap: .5dvh;
+    padding: 1.2dvh 1.5dvh;
+    border-radius: 5dvh;
+    color: white;
+    font: normal 2dvh var(--font);
+}
+
+div[data-topbtn] span[data-pdf] a:hover{
+    box-shadow: 0 1px 3px 0 rgb(31, 31, 31, .5);
+}
+
+div[data-topbtn] span[data-title]{
+    font: 600 3dvh var(--font);
+}
+
+div[data-input]{
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+
+div[data-input] > form{
+    display: grid;
+    grid-template: minmax(0, auto) minmax(0, 1fr) / repeat(6, minmax(0, 1fr));
+    padding: 2dvh;
+    background-color: white;
+    border-radius: 1dvh;
+    box-shadow: 0 0 3px 0 rgb(31, 31, 31, .4);
+    column-gap: .5rem;
+    row-gap: .3rem;
+}
+
+div[data-input] > form > span:first-child{
+    font: italic 500 .75rem var(--font);
+    grid-area: 1/1/2/-1;
+    color: rgb(203, 54, 0);
+}
+
+div[data-input] > form > span:not(:first-child){
+    display: grid;
+    grid-template: minmax(0, auto) minmax(0, 1fr) / minmax(0, 1fr);
+    font: 600 .75rem var(--font);
+    row-gap: 1dvh;
+    align-content: center;
+}
+
+div[data-input] form span[data-sy]{
+    grid-template: minmax(0, auto) minmax(0, 1fr) / minmax(0, 1fr) auto;
+    column-gap: .3rem;
+
+    > span{
+        grid-area: 1/1/2/-1;
+    }
+
+    > button{
+        position: relative;
+        border: 0;
+        border-radius: 100%;
+        width: 1.3rem;
+        height: 1.3rem;
+        background-color: transparent;
+        display: grid;
+        grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+        align-items: center;
+        align-content: center;
+        justify-items: center;
+        justify-content: center;
+        margin: auto 0;
+        cursor: pointer;
+
+        >img{
+            height: 100%;
+        }
+    }
+}
+
+div[data-input] form span[data-sy] select{
+    padding: .5dvh 1.5dvh;
+    outline: none;
+    border-radius: 1dvh;
+}
+
+div[data-input] form span[data-fund] select{
+    padding: .5dvh 1.5dvh;
+    outline: none;
+    border-radius: 1dvh;
+}
+
+div[data-input] form span[data-fund] select > option:hover{
+    background-color: rgb(31, 31, 31);
+}
+
+div[data-input] form span[data-inc] select{
+    padding: .5dvh 1.5dvh;
+    outline: none;
+    border-radius: 1dvh;
+}
+
+div[data-input] form span[data-inc] select > option:hover{
+    background-color: rgb(31, 31, 31);
+}
+
+div[data-input] form span[data-sem] select{
+    padding: .5dvh 1.5dvh;
+    outline: none;
+    border-radius: 1dvh;
+}
+
+div[data-input] form span[data-sem] select > option:hover{
+    background-color: rgb(31, 31, 31);
+}
+
+div[data-input] form span[data-amt] input[type=text]{
+    padding: .5dvh 1.5dvh;
+    outline: none;
+    border-radius: 5dvh;
+    border: 1px solid rgb(31, 31, 31, .5);
+    font-size: 1rem;
+}
+
+div[data-input] form span[data-btn]{
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    width: 100%;
+    align-items: end;
+}
+
+div[data-input] form span[data-btn] input[type=submit]{
+    padding: 1dvh 2dvh;
+    outline: none;
+    border-radius: 1dvh;
+    border: none;
+    cursor: pointer;
+    background-color:rgb(12, 130, 86);
+    color: white;
+}
+
+div[data-input] span[data-btn] input[type=submit]:hover{
+    box-shadow: 0 1px 3px 0 rgb(31, 31, 31, .5);
+}

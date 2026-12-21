@@ -1,0 +1,338 @@
+div.dash-main{
+    padding: 5dvh 5dvh;
+}
+
+div.dash{
+    grid-template: minmax(0, auto) repeat(8, minmax(0, 1fr)) minmax(0, auto) / repeat(10, minmax(0, 1fr));
+    gap: 1rem;
+    color: initial;
+}
+
+div.dash > div{
+    background-color: rgb(255, 255, 255, .5);
+    border-radius: 1dvh;
+    display: grid;
+    box-shadow: 0 1px 5px 0px rgb(31, 31, 31, .4);
+    padding: 2dvh;
+}
+
+div.dash div.top{
+    all: unset;
+    display: grid;
+    position: relative;
+    grid-area: 1/1/span 1/-1;
+    text-align: left;
+    font: 500 .75rem var(--font);
+    align-content: center;
+    justify-content: left;
+    z-index: 1;
+
+    > span{
+        display: grid;
+        grid-template: minmax(0, 1fr) / minmax(0, 1fr) repeat(2, minmax(0, auto));
+        width: fit-content;
+        column-gap: .3rem;
+
+        > span{
+            display: grid;
+            position: relative;
+            padding: .4rem;
+            border-radius: 100%;
+            box-shadow: 0 0 2px 1px rgb(31, 31, 31, .5);
+            background-color: white;
+            align-content: center;
+            cursor: pointer;
+
+            > img{
+                filter: invert(100%);
+                height: 1.3rem;
+            }
+        }
+
+        > sup{
+            position: relative;
+            display: grid;
+            padding: 3px 4px;
+            font: bold 1rem var(--font);
+            height: fit-content;
+            left: -.8rem;
+            top: -.3rem;
+            border-radius: 100%;
+            filter: drop-shadow(-1px 0px 1px white) drop-shadow(1px 0px 1px white) drop-shadow(0px 1px 1px white) drop-shadow(0px -1px 1px white);
+        }
+    }
+
+    > div[data-reqs]{
+        position: absolute;
+        display: none;
+        top: 0;
+        left: 2.5rem;
+        background-color: white;
+        z-index: 2;
+        padding: .6rem;
+        border-radius: .4rem;
+        box-shadow: 0 0 5px 0 rgb(31, 31, 31, .5);
+
+        > span:not(:last-child, .no){
+            display: grid;
+            grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, auto);
+            font: 500 .85rem var(--font);
+            column-gap: 3rem;
+
+            > p{
+                height: fit-content;
+
+                > a {
+                    position: relative;
+                    display: grid;
+                    height: 1rem;
+                    width: 1rem;
+                    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+
+                    img{
+                        position: relative;
+                        height: 100%;
+                    }
+                }
+            }
+        }
+
+        > span:first-child{
+            font: 500 .7rem var(--font);
+            margin-bottom: .5rem;
+
+            > span:last-child{
+                cursor: pointer;
+                color: rgb(31, 31, 31, .8);
+
+                
+            }
+            > span:last-child:hover{
+                    text-decoration: underline;
+            }
+
+            > span:first-child{
+                font: 600 .7rem var(--font);
+            }
+        }
+
+        > span:nth-child(2){
+            position: relative;
+            overflow: auto;
+            padding: 0 .3rem;
+            height: 4rem;
+        }
+
+        > span:nth-child(2)::-webkit-scrollbar{
+            opacity: 0;
+            border-right: 0;
+            width: .3rem;
+            height: .3rem;
+        }
+
+        > span:nth-child(2)::-webkit-scrollbar-track{
+            margin: .5dvh;
+        }
+
+        > span:nth-child(2)::-webkit-scrollbar-thumb{
+            background-color: rgb(31, 31, 31, .6);
+            border-radius: 10px;
+            margin: 5rem;
+        }
+
+        > span:last-child{
+            position: relative;
+            width: fit-content;
+            text-align: right;
+            justify-self: end;
+            font: 600 .7rem var(--font);
+            cursor: pointer;
+        }
+    }
+}
+
+div.dash div.mid1{
+    grid-area: 1/1/span 1/-1;
+    font: 500 1rem var(--font);
+    text-align: right;
+    padding: 0 3dvh;
+    background-color: transparent;
+    box-shadow: none;
+    justify-items: right !important;
+}
+
+div.dash div.mid1 p{
+    align-content: center;
+    text-align: right;
+}
+
+div.dash div.mid1 p:last-child{
+    all: initial;
+    font: 600 .85rem var(--font);
+    text-align: right;
+    align-content: center;
+    color: rgb(31, 31, 31, .8);
+}
+
+div.dash div.mid2{
+    grid-area: 2/1/span 3/span 5;
+    text-align: unset;
+    font-weight: bold;
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+    background-color: transparent;
+    box-shadow: none;
+    column-gap: 3dvh;
+    padding: 0;
+}
+
+div.dash div.mid3{
+    box-shadow: 0 1px 3px 0px rgb(31, 31, 31, .4);
+    grid-area: 2/span 5/span 3/-1;
+    border-radius: 12px;
+
+    div[data-totals] div[data-tot-cont]{
+        display: grid;
+        background-color: white;
+        box-shadow: inset 0 0 0 1px rgb(31, 31, 31, .4);
+        border-radius: 0 .3rem .3rem;
+    }
+
+    div[data-totals] div[data-tot-head]{
+        background-color: white;
+    }
+}
+
+div.dash div.mid2 span{
+    display: grid;
+    grid-template: minmax(0, auto) repeat(2, minmax(0, 1fr))/ minmax(0, 1fr);
+    background-color: white;
+    padding: 2dvh;
+    border-radius: 1.8dvh;
+    box-shadow: 0 1px 4px 0px rgb(31, 31, 31, .4);
+}
+
+div.dash div.mid2 span p[data-a]{
+    align-content: end;
+    color: rgb(50, 101, 243);
+}
+
+div.dash div.mid2 span:first-child p[data-a]:first-child{
+    all: initial;
+    font: 600 .75rem var(--font);
+    text-align: center;
+    align-content: center;
+    color: rgb(31, 31, 31, .8);
+}
+
+div.dash div.mid2 span:first-child p[data-a]:last-child{
+    align-content: baseline;
+    font-size: 1rem;
+}
+
+div.dash div.mid2 span p[data-b]{
+    align-content: center;
+    color: rgb(50, 101, 243);
+}
+
+div.dash div.mid2 span:last-child p[data-b]:first-child{
+    all: initial;
+    font: 600 .75rem var(--font);
+    text-align: center;
+    align-content: center;
+    color: rgb(31, 31, 31, .8);
+}
+
+div.dash div.bot{
+    text-align: unset;
+    grid-area: span 3/1/span 2/-1;
+    background-color: transparent;
+    box-shadow: none;
+    grid-template: 1fr / repeat(2, minmax(0, 1fr));
+    column-gap: 3dvh;
+    padding: 0;
+    font: bold 1.4rem var(--font);
+}
+
+div.dash div.bot span{
+    display: grid;
+    grid-template: minmax(0, auto) minmax(0, 1fr)/ minmax(0, 1fr);
+    background-color: white;
+    padding: 2dvh;
+    border-radius: 1.8dvh;
+    box-shadow: 0 1px 4px 0px rgb(31, 31, 31, .4);
+
+    p{
+        align-content: center;
+        font-size: 1.6rem;
+    }
+
+    p:first-child{
+        all: initial;
+        font: 600 2.5dvh var(--font);
+        text-align: center;
+        align-content: center;
+        color: rgb(31, 31, 31, .8);
+    }
+}
+
+div.dash div.bot span:first-child{
+    p:last-child{
+        color: #3c7d3b;
+    }
+}
+
+div.dash div.bot span:last-child{
+    p:last-child{
+        color: #CC3A40;
+    }
+}
+
+div.dash div.menu{
+    grid-area: span 3/1/span 2/-1;
+    grid-template: minmax(0, 1fr) / repeat(3, minmax(0, 1fr));
+    background-color: white;
+    box-shadow: 0 1px 4px 0px rgb(31, 31, 31, .4);
+    border-radius: 1.8dvh;
+    padding: 2dvh;
+    column-gap: 3dvh;
+}
+
+div.dash div.menu a{
+    display: grid;
+    grid-template: minmax(0, auto) minmax(0, 1fr)/ minmax(0, 1fr);
+    text-decoration: none;
+    color: rgb(31, 31, 31, .8);
+    justify-items: center;
+    align-items: center;
+    border-radius: .8dvh;
+    padding: 1dvh 2dvh;
+}
+
+div.dash div.menu a[data-a]:hover{
+    background-color: rgb(18, 132, 255, .4);
+    transition: all .05s ease-in-out;
+}
+
+div.dash div.menu a[data-b]:hover{
+    background-color: rgb(255, 180, 18, .3);
+    transition: all .05s ease-in-out;
+}
+
+div.dash div.menu a[data-c]:hover{
+    background-color: rgb(255, 18, 65, .3);
+    transition: all .05s ease-in-out;
+}
+
+div.dash div.menu a[data-d]:hover{
+    background-color: rgb(255, 49, 18, .3);
+    transition: all .05s ease-in-out;
+}
+
+div.dash div.menu a p{
+    font: 600 .75rem var(--font);
+}
+
+div.dash div.menu a img{
+    height: calc(40% + 2.3dvh);
+}

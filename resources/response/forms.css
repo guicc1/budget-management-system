@@ -1,0 +1,134 @@
+@media (max-width: 1140px) {
+    div.container.forms{
+        grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+
+        > div.nav-cont{
+            position: absolute;
+            height: 100dvh;
+            z-index: 9;
+
+            > div{
+                display: none;
+            }
+        }
+
+        span#menu{
+            display: grid;
+        }
+
+        div.nav-cont[data-show]{
+            width: 30dvw !important;
+        }
+
+        div.nav-cont[data-hide]{
+            width: 0dvw !important;
+        }
+
+        div.header-content.form{
+            padding: 0
+                    clamp(1.5rem, 5dvw, 6rem);
+
+            row-gap: 2dvh;
+        }
+    }
+}
+
+@media (max-width: 750px) {
+    div.container.forms{
+        > div.nav-cont{
+            position: absolute;
+            height: 100dvh;
+            z-index: 9;
+
+            > div{
+                display: none;
+            }
+        }
+
+        span#menu{
+            display: grid;
+        }
+
+        div.nav-cont[data-show]{
+            width: 40dvw !important;
+        }
+
+        div.nav-cont[data-hide]{
+            width: 0dvw !important;
+        }
+    }
+}
+
+@media (max-width: 1140px) {
+    div.container.forms{
+        div.nav-cont[data-show]{
+            width: 100dvw !important;
+
+            span#menu{
+                right: .1rem;
+                top: 3rem;
+            }
+        }
+
+        div.main-content.form{
+            padding: 0;
+        }
+
+        div.nav-cont[data-hide]{
+            width: 0dvw !important;
+
+            span#menu{
+                right: -1.5rem;
+                top: 3rem;
+            }
+        }
+
+        span#menu{
+            display: grid;
+        }
+
+        div.header-content.form{
+            > div:first-child{
+                grid-template: repeat(2, minmax(0, auto)) / minmax(0, 1fr);
+                padding-top: 0;
+                padding-bottom: 0;
+
+                > a{
+                    width: fit-content;
+                    font-size: clamp(.6rem, 2dvw, .9rem);
+                    padding: 1dvh;
+                    justify-self: end;
+                }
+
+                > h2{
+                    padding: 0;
+                    left: 0;
+                    font-size: 3.5dvh;
+                }
+            }
+
+            > div:nth-child(2){
+
+                grid-template: none;
+                grid-auto-flow: unset;
+                padding: clamp(1rem, 4.5dvh, 1.5rem);
+                row-gap: 1.5dvh;
+
+                > p{
+                    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+                    row-gap: 1.5dvh;
+                    justify-content: unset !important;
+
+                    > span{
+                        row-gap: 1dvh;
+                        grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+
+                        > span:first-child{
+                            display: none;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
